@@ -1,0 +1,4 @@
+interface:
+  display_name: "品牌与 UI 全套设计"
+  short_description: "从项目简介生成品牌、Logo、IP、日夜界面、动效与可复用设计规范"
+  default_prompt: "用 $brand-ui 根据当前项目介绍做一套品牌和 UI 设计稿，包含日夜界面、交互动效和可下载的源文件，暂不改动产品页面。"

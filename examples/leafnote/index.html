@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>森页 · 今天的自然观察</title>
+<link rel="stylesheet" href="theme.css"><link rel="icon" href="mark.svg">
+</head><body>
+<main>
+  <header>
+    <img src="mark.svg" alt="" width="40"><b>森页</b>
+    <small>LEAFNOTE</small>
+    <button id="mode">夜晚</button>
+  </header>
+  <section class="scene">
+    <img id="forest" src="forest.svg#day" alt="戴着叶子帽的蜗牛小苔在林间散步">
+    <span>林间漫步　/　05</span>
+  </section>
+  <article>
+    <div class="eyebrow"><i></i> 今日发现 <time>05 月 24 日</time></div>
+    <h1>叶子上的小旅行家</h1>
+    <p>雨刚停，小苔爬过一片叶子。换个角度看，它走过的地方有一条发亮的细线。</p>
+    <button id="save"><strong>＋</strong> 收进我的图鉴</button>
+  </article>
+  <aside>
+    <h2>本周观察</h2>
+    <output aria-live="polite">4 / 7 天</output>
+    <div class="week"></div>
+  </aside>
+</main>
+<script>
+const get = id => document.getElementById(id)
+let dark = location.search.includes("night")
+let saved = false
+function theme(){
+  document.body.classList.toggle('dark',dark)
+  get("forest").src = dark ? 'forest.svg#night' : 'forest.svg#day'
+  get("mode").textContent = dark ? '白天' : '夜晚'
+}
+get("mode").onclick = ()=>{dark=!dark; theme()}
+const week=document.querySelector('.week')
+for(const label of '一二三四五六日'){
+  const cell=document.createElement('span')
+  cell.textContent=label
+  week.append(cell)
+}
+function render(){
+  const count=saved?5:4
+  document.querySelector('output').textContent=count+' / 7 天'
+  Array.from(week.children).forEach((el,i)=>el.classList.toggle('filled',i<count))
+  get('save').innerHTML=saved?'<strong>✓</strong> 已收录　·　撤销':'<strong>＋</strong> 收进我的图鉴'
+  get('save').setAttribute('aria-pressed',String(saved))
+}
+get("save").onclick=()=>{saved=!saved;render()}
+theme();render()
+</script>
+</body></html>

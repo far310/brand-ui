@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>刻页 · 本周工时</title><link rel="stylesheet" href="theme.css"><link rel="icon" href="mark.svg">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="mark.svg" alt="" width="36">
+    <b>刻页 <span>Foldtime</span></b>
+    <button id="theme" aria-label="切换明暗主题"></button>
+    <div class="user">YL</div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro"><div><small>WORKLOG　 /　WEEK 21</small><h1>本周工时</h1></div>
+  <span>5 月 18 日 – 5 月 24 日</span></div>
+  <div class="row">
+    <section class="timer">
+      <div class="status">当前任务</div>
+      <h2>展览手册排版</h2>
+      <output id="display">00:42:16</output>
+      <div class="actions"><button id="toggle">继续计时</button><button id="save">保存记录</button></div>
+    </section>
+    <section class="chart">
+      <div class="label">已记录工时 <span>每日目标 6h</span></div>
+      <div class="sum"><b id="hours">18</b> h　<b id="minutes">30</b> min</div>
+      <div class="bars"></div>
+    </section>
+  </div>
+  <section class="records">
+    <div class="list-title"><h2>时间记录</h2><div class="filters">
+      <button aria-pressed="true">全部</button><button aria-pressed="false">设计</button><button aria-pressed="false">沟通</button>
+    </div></div>
+    <ul></ul>
+    <p aria-live="polite"></p>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+const fmt=n=>String(n).padStart(2,'0')
+const clock=s=>[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(fmt).join(':')
+const entries=[
+ ['空间导视草图','设计','周五',7200],
+ ['策展人访谈','沟通','周五',3600],
+ ['视觉提案','设计','周四',18000],
+ ['版式实验','设计','周三',10800],
+ ['展场动线讨论','沟通','周二',9000],
+ ['主视觉开发','设计','周一',18000]
+]
+let dark=location.search.includes('night')
+let category='全部', start=null, bank=2536000
+const elapsed=()=>bank+(start===null?0:performance.now()-start)
+function paintTime(){
+ const seconds=Math.floor(elapsed()/1000)
+ $('#display').textContent=clock(seconds)
+ $('#save').disabled=seconds<1
+}
+function refresh(){
+ const week=Array.from('一二三四五六日',ch=>entries.reduce((t,e)=>t+(e[2]==='周'+ch?e[3]:0),0))
+ const total=week.reduce((a,b)=>a+b)
+ $('#hours').textContent=Math.floor(total/3600)
+ $('#minutes').textContent=fmt(Math.floor(total/60)%60)
+ $('.bars').innerHTML=week.map((t,i)=>'<div><div class="rail"><i style="height:'+Math.min(100,t/216)+'%"></i></div>周'+'一二三四五六日'[i]+'</div>').join('')
+ $('ul').innerHTML=entries.filter(row=>category==='全部'||row[1]===category).map(([name,group,day,sec])=>'<li><i class="'+(group==='设计'?'a':'b')+'"></i><b>'+name+'</b><span>'+group+'</span><span>'+day+'</span><time>'+clock(sec)+'</time></li>').join('')
+ document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===category))
+ $('#toggle').textContent=start===null?(bank?'继续计时':'开始计时'):'暂停计时'
+ $('.status').textContent=start!==null?'正在计时':bank?'已暂停':'准备就绪'
+ paintTime()
+}
+$('#toggle').onclick=()=>{
+ if(start===null)start=performance.now()
+ else {bank=elapsed();start=null}
+ $('p').textContent=''
+ refresh()
+}
+$('#save').onclick=()=>{
+ const sec=Math.floor(elapsed()/1000)
+ if(!sec)return
+ entries.unshift(['展览手册排版','设计','周五',sec])
+ start=null;bank=0;category='全部'
+ $('p').textContent='已保存 '+clock(sec)+'，本周工时已更新'
+ refresh()
+}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{category=b.textContent;refresh()})
+function theme(){
+ document.body.classList.toggle('dark',dark)
+ $('#theme').textContent=dark?'☀　浅色':'◐　深色'
+}
+$('#theme').onclick=()=>{dark=!dark;theme()}
+theme();refresh();setInterval(paintTime,250)
+</script></body></html>

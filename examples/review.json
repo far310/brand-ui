@@ -1,0 +1,59 @@
+{
+  "title": "Brand UI · 案例画廊",
+  "description": "两种产品，两套视觉语言。先比较同一状态的日夜画面，再进入本地原型操作。",
+  "lang": "zh-CN",
+  "sections": [
+    {
+      "title": "森页 · 自然观察日志",
+      "items": [
+        {
+          "label": "白天",
+          "file": "leafnote/day.png"
+        },
+        {
+          "label": "夜晚",
+          "file": "leafnote/night.png"
+        }
+      ]
+    },
+    {
+      "title": "刻页 · 自由职业工时工具",
+      "items": [
+        {
+          "label": "浅色",
+          "file": "foldtime/day.png"
+        },
+        {
+          "label": "深色",
+          "file": "foldtime/night.png"
+        }
+      ]
+    },
+    {
+      "title": "交互原型",
+      "items": [
+        {
+          "label": "森页 · 收录和撤销",
+          "file": "leafnote/index.html"
+        },
+        {
+          "label": "刻页 · 计时、保存和筛选",
+          "file": "foldtime/index.html"
+        }
+      ]
+    },
+    {
+      "title": "完成状态",
+      "items": [
+        {
+          "label": "收录到图鉴",
+          "file": "leafnote/saved.png"
+        },
+        {
+          "label": "已保存一条工时",
+          "file": "foldtime/saved.png"
+        }
+      ]
+    }
+  ]
+}
