@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<title>周历 · 默认</title>
+<g stroke="#506458" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Z" fill="none"/><path d="M7 3v4M17 3v4M3 10h18M8 15l3 3 5-5" fill="none"/></g>
+</svg>

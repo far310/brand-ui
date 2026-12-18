@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<title>计时 · 选中</title>
+<g stroke="#c1fc68" stroke-width="2" stroke-linecap="square" stroke-linejoin="bevel">
+<path d="M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z" fill="#455139"/><path d="M9 2h6M12 2v3M12 13l4-4M18 6l2-2" fill="none"/></g>
+</svg>

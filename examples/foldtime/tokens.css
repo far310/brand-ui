@@ -1,0 +1,41 @@
+/* Generated from tokens.json by examples/src/build.mjs */
+body {
+  --paper: #f4f5ef;
+  --surface: #ffffff;
+  --ink: #151b17;
+  --sub: #566159;
+  --line: #e2e5dd;
+  --action: #171e17;
+  --on: #ffffff;
+  --focus: #6649b0;
+  --success: #356336;
+  --caution: #825213;
+  --danger: #b33328;
+  --accent: #b9fa56;
+  --brand: #47633b;
+  --selected: #202b22;
+  --fill: #b9fa56;
+  --rail: #eef1eb;
+  --dot: #659050;
+  --plot: #7565cf;
+}
+body.dark {
+  --paper: #111512;
+  --surface: #1b211d;
+  --ink: #f0f4ec;
+  --sub: #bbc4ba;
+  --line: #313831;
+  --action: #302656;
+  --on: #ffffff;
+  --focus: #cfc4ff;
+  --success: #c5f68d;
+  --caution: #fdd482;
+  --danger: #ffa7a7;
+  --accent: #b9fa56;
+  --brand: #a9cc94;
+  --selected: #c1fc68;
+  --fill: #455139;
+  --rail: #313a32;
+  --dot: #b9fa56;
+  --plot: #a497ff;
+}

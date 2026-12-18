@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 62">
+<g transform="translate(3 7)">
+  <rect x="1" y="1" width="46" height="46" rx="15" fill="#216449"/>
+  <path d="M8 14Q23 13 23 25V37Q8 35 8 14" fill="#d2f27b"/>
+  <path d="M25 36V23Q25 9 40 9Q41 32 25 36" fill="#fffbe6"/>
+  <path d="M13 21Q21 27 24 38Q27 26 35 17" fill="none" stroke="#216449" stroke-width="2.3" stroke-linecap="round"/>
+</g><g fill="#f7ffe8" font-family="system-ui,sans-serif"><text x="63" y="42" font-weight="850" font-size="34">森页</text><text x="144" y="41" font-size="25" font-weight="700">Leafnote</text></g>
+</svg>

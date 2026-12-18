@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288">
+<defs><g id="flower"><path d="M0-4C-12-24-21-5-9 1C-28 9-9 23-2 8C1 26 20 14 8 4C29 8 23-12 7-5C14-23-8-24 0-4" fill="#fff8dd"/><circle r="5" fill="#ffae30"/></g></defs><path transform="translate(66 92) scale(0.8)" fill="#ffbf36" d="M0-21Q3-3 17 0Q3 3 0 21Q-3 3-17 0Q-3-3 0-21"/><path transform="translate(49 116) scale(0.48)" fill="#ffbf36" d="M0-21Q3-3 17 0Q3 3 0 21Q-3 3-17 0Q-3-3 0-21"/><g transform="translate(-44 -46) rotate(6 183 253)">
+  <path d="M223 231Q253 152 170 139C116 129 90 175 101 218Q106 247 132 257L202 265" fill="#f78147" stroke="#693c2f" stroke-width="4"/>
+  <path d="M174 199C180 179 150 177 144 198C134 231 189 241 199 203C211 151 135 138 118 181Q101 219 144 241" fill="none" stroke="#ffbf69" stroke-linecap="round" stroke-width="13"/>
+  <path d="M212 194C217 164 257 156 278 179Q301 208 271 238Q262 249 286 265C300 279 278 289 241 287L114 287Q77 287 85 266C91 251 127 263 165 253Q206 242 212 194" fill="#ffdc89" stroke="#693c2f" stroke-width="4"/>
+  <path d="M212 248Q177 272 117 274Q92 275 90 267" stroke="#fff0bb" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <g fill="#613831" stroke="#613831" stroke-width="5" stroke-linecap="round">
+   <path d="M236 170Q235 150 221 139M267 168Q271 146 282 138" fill="none"/>
+   <circle cx="219" cy="137" r="5"/><circle cx="284" cy="136" r="5"/>
+  </g>
+  <g transform="translate(255 193)"><g class="eyes"><path d="M-24 -8l12 4 M24 -8l-12 4 M-16 1v4 M16 1v4" fill="none" stroke="#422f2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M-4 13h8" fill="none" stroke="#422f2a" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#f89572"><ellipse cx="-26" cy="10" rx="7" ry="4"/><ellipse cx="23" cy="10" rx="6" ry="4"/></g></g><path d="M104 146Q127 93 178 136Q155 159 104 146" fill="#548c32" stroke="#36532b" stroke-width="3"/>
+  <path d="M116 144Q157 120 185 147" fill="none" stroke="#bdea6a" stroke-width="4"/>
+  <use href="#flower" transform="translate(162 131) scale(.82)"/><g transform="translate(289 214)"><path d="M14 18l18 19" fill="none" stroke="#683929" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle r="27" fill="#d1f8ff" fill-opacity=".5" stroke="#37475c" stroke-width="6"/><path d="M-16-3q1-10 13-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>

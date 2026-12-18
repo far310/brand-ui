@@ -1,0 +1,50 @@
+[
+  {
+    "id": "explore",
+    "name": "观察"
+  },
+  {
+    "id": "journal",
+    "name": "图鉴"
+  },
+  {
+    "id": "week",
+    "name": "周历"
+  },
+  {
+    "id": "snail",
+    "name": "小苔"
+  },
+  {
+    "id": "lens",
+    "name": "寻找"
+  },
+  {
+    "id": "camera",
+    "name": "拍摄"
+  },
+  {
+    "id": "flower",
+    "name": "植物"
+  },
+  {
+    "id": "pin",
+    "name": "足迹"
+  },
+  {
+    "id": "save",
+    "name": "收录"
+  },
+  {
+    "id": "rain",
+    "name": "雨天"
+  },
+  {
+    "id": "sun",
+    "name": "日景"
+  },
+  {
+    "id": "moon",
+    "name": "夜景"
+  }
+]

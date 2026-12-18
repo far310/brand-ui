@@ -1,0 +1,50 @@
+[
+  {
+    "id": "all",
+    "name": "总览"
+  },
+  {
+    "id": "design",
+    "name": "设计"
+  },
+  {
+    "id": "chat",
+    "name": "沟通"
+  },
+  {
+    "id": "timer",
+    "name": "计时"
+  },
+  {
+    "id": "fold",
+    "name": "折折"
+  },
+  {
+    "id": "play",
+    "name": "开始"
+  },
+  {
+    "id": "pause",
+    "name": "暂停"
+  },
+  {
+    "id": "save",
+    "name": "保存"
+  },
+  {
+    "id": "chart",
+    "name": "统计"
+  },
+  {
+    "id": "list",
+    "name": "清单"
+  },
+  {
+    "id": "sun",
+    "name": "浅色"
+  },
+  {
+    "id": "moon",
+    "name": "深色"
+  }
+]

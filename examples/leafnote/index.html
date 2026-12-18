@@ -11,45 +11,96 @@
     <button id="mode">夜晚</button>
   </header>
   <section class="scene">
-    <img id="forest" src="forest.svg#day" alt="戴着叶子帽的蜗牛小苔在林间散步">
+    <img id="forest" src="landscape.svg#day" alt="">
+    <img id="actor" src="ip/idle.svg" alt="戴着叶帽的蜗牛小苔">
     <span>林间漫步　/　05</span>
   </section>
   <article>
-    <div class="eyebrow"><i></i> 今日发现 <time>05 月 24 日</time></div>
+    <div class="eyebrow"><i></i> <b id="eyetext">今日发现</b> <time>05 月 24 日</time></div>
     <h1>叶子上的小旅行家</h1>
     <p>雨刚停，小苔爬过一片叶子。换个角度看，它走过的地方有一条发亮的细线。</p>
-    <button id="save"><strong>＋</strong> 收进我的图鉴</button>
+    <button id="save"></button>
   </article>
   <aside>
     <h2>本周观察</h2>
     <output aria-live="polite">4 / 7 天</output>
     <div class="week"></div>
   </aside>
+  <nav aria-label="主导航">
+    <button data-icon="explore">观察</button>
+    <button data-icon="journal">图鉴</button>
+    <button data-icon="week">周记</button>
+    <button data-icon="snail">小苔</button>
+  </nav>
 </main>
 <script>
 const get = id => document.getElementById(id)
-let dark = location.search.includes("night")
-let saved = false
-function theme(){
-  document.body.classList.toggle('dark',dark)
-  get("forest").src = dark ? 'forest.svg#night' : 'forest.svg#day'
-  get("mode").textContent = dark ? '白天' : '夜晚'
-}
-get("mode").onclick = ()=>{dark=!dark; theme()}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+const tabs=Array.from(document.querySelectorAll('nav button'))
+let dark=location.search.includes('night'),saved=false,tab=0
 const week=document.querySelector('.week')
 for(const label of '一二三四五六日'){
   const cell=document.createElement('span')
   cell.textContent=label
   week.append(cell)
 }
+function icon(name,active=false){
+ return '<img width="22" height="22" alt="" src="icons/'+(dark?'night':'day')+'/'+name+(active?'-on':'-off')+'.svg">'
+}
 function render(){
   const count=saved?5:4
+  document.body.classList.toggle('dark',dark)
+  get('forest').src=dark?'landscape.svg#night':'landscape.svg#day'
+  get('mode').innerHTML=icon(dark?'sun':'moon')+(dark?'白天':'夜晚')
+  const pages=[
+    ['今日发现','叶子上的小旅行家','雨刚停，小苔爬过一片叶子。换个角度看，它走过的地方有一条发亮的细线。',saved?'joy':'idle'],
+    ['我的图鉴',saved?'叶子上的小旅行家':'今天还没有收录',saved?'已记录在周五的观察里。回到观察页，可以重新阅读或撤销本次收录。':'本周前四天见到了酢浆草、松果、瓢虫和蕨叶。今天去找一找躲雨的小动物吧。',saved?'joy':'wonder'],
+    ['我的周记','这周，观察了 '+count+' 天',saved?'今天新增了蜗牛的足迹。明天再来看看，这道亮线还在吗？':'周一到周四都有新发现，收录今天的观察，就能再长出一片小叶子。','focus'],
+    ['向导名片','你好，我是小苔','我喜欢雨后散步，叶子是我的遮阳帽。观察小动物时，别忘了给它们留出一条路。','rest']
+  ]
+  const [kicker,title,copy,pose]=pages[tab]
+  get('actor').src='ip/'+pose+'.svg'
+  get('eyetext').textContent=kicker
+  document.querySelector('h1').textContent=title
+  document.querySelector('p').textContent=copy
   document.querySelector('output').textContent=count+' / 7 天'
   Array.from(week.children).forEach((el,i)=>el.classList.toggle('filled',i<count))
-  get('save').innerHTML=saved?'<strong>✓</strong> 已收录　·　撤销':'<strong>＋</strong> 收进我的图鉴'
-  get('save').setAttribute('aria-pressed',String(saved))
+  const action=get('save')
+  action.innerHTML=tab?'回到今日观察':saved?icon('save',true)+'已收录　·　撤销':'＋　收进我的图鉴'
+  if(tab)action.removeAttribute('aria-pressed')
+  else action.setAttribute('aria-pressed',String(saved))
+  tabs.forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String(i===tab))
+    b.innerHTML=icon(b.dataset.icon,i===tab)+['观察','图鉴','周记','小苔'][i]
+  })
 }
-get("save").onclick=()=>{saved=!saved;render()}
-theme();render()
+function stop(){
+ document.querySelector('.seed')?.remove()
+ document.querySelector('.scene').classList.remove('celebrate')
+}
+function celebrate(){
+ const origin=get('actor').getBoundingClientRect()
+ const target=week.children[4].getBoundingClientRect()
+ const x=origin.left+origin.width*.64,y=origin.top+origin.height*.38
+ const seed=document.createElement('div')
+ seed.className='seed'
+ seed.style.left=x+'px'
+ seed.style.top=y+'px'
+ seed.style.setProperty('--dx',(target.left+target.width/2-x)+'px')
+ seed.style.setProperty('--dy',(target.top+target.height/2-y)+'px')
+ seed.onanimationend=()=>seed.remove()
+ document.body.append(seed)
+ document.querySelector('.scene').classList.add('celebrate')
+}
+get("mode").onclick=()=>{dark=!dark;render()}
+tabs.forEach((b,i)=>b.onclick=()=>{stop();tab=i;render()})
+get("save").onclick=()=>{
+ stop()
+ if(tab){tab=0;render();return}
+ saved=!saved
+ render()
+ if(saved&&!reduce.matches)celebrate()
+}
+render()
 </script>
 </body></html>

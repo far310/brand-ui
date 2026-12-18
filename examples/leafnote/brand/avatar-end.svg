@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367 90">
+<g transform="translate(0 13)"><g transform="translate(3 7)">
+  <rect x="1" y="1" width="46" height="46" rx="15" fill="#216449"/>
+  <path d="M8 14Q23 13 23 25V37Q8 35 8 14" fill="#d2f27b"/>
+  <path d="M25 36V23Q25 9 40 9Q41 32 25 36" fill="#fffbe6"/>
+  <path d="M13 21Q21 27 24 38Q27 26 35 17" fill="none" stroke="#216449" stroke-width="2.3" stroke-linecap="round"/>
+</g><g fill="#173c30" font-family="system-ui,sans-serif"><text x="63" y="42" font-weight="850" font-size="34">森页</text><text x="144" y="41" font-size="25" font-weight="700">Leafnote</text></g></g><g transform="translate(278 2) scale(.3)"><circle cx="144" cy="144" r="142" fill="#dcf3aa"/><g transform="translate(0 -5)"><defs><g id="flower"><path d="M0-4C-12-24-21-5-9 1C-28 9-9 23-2 8C1 26 20 14 8 4C29 8 23-12 7-5C14-23-8-24 0-4" fill="#fff8dd"/><circle r="5" fill="#ffae30"/></g></defs><g transform="translate(-44 -46) rotate(0 183 253)">
+  <path d="M223 231Q253 152 170 139C116 129 90 175 101 218Q106 247 132 257L202 265" fill="#f78147" stroke="#693c2f" stroke-width="4"/>
+  <path d="M174 199C180 179 150 177 144 198C134 231 189 241 199 203C211 151 135 138 118 181Q101 219 144 241" fill="none" stroke="#ffbf69" stroke-linecap="round" stroke-width="13"/>
+  <path d="M212 194C217 164 257 156 278 179Q301 208 271 238Q262 249 286 265C300 279 278 289 241 287L114 287Q77 287 85 266C91 251 127 263 165 253Q206 242 212 194" fill="#ffdc89" stroke="#693c2f" stroke-width="4"/>
+  <path d="M212 248Q177 272 117 274Q92 275 90 267" stroke="#fff0bb" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <g fill="#613831" stroke="#613831" stroke-width="5" stroke-linecap="round">
+   <path d="M236 170Q235 150 221 139M267 168Q271 146 282 138" fill="none"/>
+   <circle cx="219" cy="137" r="5"/><circle cx="284" cy="136" r="5"/>
+  </g>
+  <g transform="translate(255 193)"><g class="eyes"><g fill="#422f2a"><ellipse cx="-15" rx="5" ry="7"/><ellipse cx="15" rx="5" ry="7"/></g></g><path d="M-6 12q6 8 12 0" fill="none" stroke="#422f2a" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#f89572"><ellipse cx="-26" cy="10" rx="7" ry="4"/><ellipse cx="23" cy="10" rx="6" ry="4"/></g></g><path d="M104 146Q127 93 178 136Q155 159 104 146" fill="#548c32" stroke="#36532b" stroke-width="3"/>
+  <path d="M116 144Q157 120 185 147" fill="none" stroke="#bdea6a" stroke-width="4"/>
+  <use href="#flower" transform="translate(162 131) scale(.82)"/></g></g></g>
+</svg>

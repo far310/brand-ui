@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 372">
+<style>
+  svg{--sky:#f2f6ce;--ridge:#d4e89b;--mid:#a8cd77;--far:#84b566;--tree:#508c53;--leaf:#2e6d49;--leaf2:#19553d;--stalk:#e4fa95;--halo:#fffced}
+  @media(prefers-color-scheme:dark){
+    svg{--sky:#1e3554;--ridge:#334c62;--mid:#285662;--far:#1b5153;--tree:#1a4841;--leaf:#113b35;--leaf2:#0b2e2b;--stalk:#9fc992;--halo:#fff4bc}
+  }
+  #night:target ~ .scene{--sky:#1e3554;--ridge:#334c62;--mid:#285662;--far:#1b5153;--tree:#1a4841;--leaf:#113b35;--leaf2:#0b2e2b;--stalk:#9fc992;--halo:#fff4bc}
+  #day:target ~ .scene{--sky:#f2f6ce;--ridge:#d4e89b;--mid:#a8cd77;--far:#84b566;--tree:#508c53;--leaf:#2e6d49;--leaf2:#19553d;--stalk:#e4fa95;--halo:#fffced}
+  .fireflies{animation:glow 2.75s ease-in-out infinite}
+  .scout{transform-origin:210px 282px;animation:breathe 3s ease-in-out infinite}
+  .eye{transform-origin:256px 193px;animation:blink 4.35s infinite}
+  @keyframes blink{0%,38%,43%,100%{transform:scaleY(1)}41%{transform:scaleY(.06)}}
+  @keyframes glow{50%{opacity:.38;transform:translateY(6px)}}
+  @keyframes breathe{50%{transform:rotate(-2deg) translateY(-4px)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+ <path id="petal" d="M0 0Q-30-50 3-92Q30-57 0 0Z"/>
+ <g id="fern">
+  <path d="M0 0Q-5-69 5-136" stroke="currentColor" stroke-width="3" fill="none"/>
+  <path d="M0-19Q-34-26-34-56Q-8-52 0-19M-1-21Q2-54 34-64Q32-31-1-21M0-57Q-27-66-27-90Q-3-83 0-57M0-62Q9-91 30-95Q27-69 0-62M3-92Q-18-103-14-123Q5-107 3-92M3-94Q3-121 21-130Q26-108 3-94M5-114Q-7-136 9-157Q24-138 5-114" fill="currentColor"/>
+ </g>
+ <g id="spark" fill="#fffac4"><path d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9"/><circle r="13" opacity=".11"/></g>
+ <g id="flower"><path d="M0-4C-12-24-21-5-9 1C-28 9-9 23-2 8C1 26 20 14 8 4C29 8 23-12 7-5C14-23-8-24 0-4" fill="#fff8dd"/><circle r="5" fill="#ffae30"/></g>
+</defs>
+<g id="night"/><g id="day"/>
+<g class="scene">
+ <path fill="var(--sky)" d="M0 0H400V372H0z"/>
+ <circle cx="291" cy="103" r="65" fill="var(--halo)" opacity=".24"/>
+ <circle cx="291" cy="103" r="43" fill="var(--halo)"/>
+ <path fill="var(--ridge)" d="M0 48Q45 34 121 102T253 141T400 58V366H0z"/>
+ <path fill="var(--mid)" d="M0 99Q55 77 119 159T238 199T400 102V366H0z"/>
+ <path fill="var(--far)" d="M0 161Q65 114 134 199T272 225T400 152V372H0z"/>
+ <g color="var(--tree)">
+   <use href="#fern" transform="translate(50 304) rotate(15) scale(1.33)"/>
+   <use href="#fern" transform="translate(330 286) rotate(24) scale(1.12)"/>
+ </g>
+ <g fill="var(--tree)">
+  <path d="M0 195Q22 121 4 0H41Q22 134 72 250L0 316M347 229Q396 135 359 0H411V254"/>
+  <path d="M0 0H101Q113 23 68 36Q76 63 42 84Q34 116 0 111M400 91Q363 100 360 54Q309 59 307 0H400"/>
+ </g>
+ <g fill="var(--leaf)">
+  <path d="M-7 6Q43 10 77-16H-7M35 16Q88 52 84 93Q34 80 35 16M59 27Q131 12 146 57Q96 71 59 27M324-8Q306 38 255 38Q261 6 324-8M394 83Q352 76 303 146Q377 140 394 83"/>
+  <use href="#petal" transform="translate(14 290) rotate(16) scale(1.4)"/>
+  <use href="#petal" transform="translate(310 297) rotate(48) scale(1.6)"/>
+ </g>
+ <path d="M-10 308C71 289 162 245 319 269L426 289V394H0Z" fill="var(--mid)"/>
+ <path d="M27 320Q167 237 373 307L400 375H0Z" fill="var(--far)"/>
+ <ellipse cx="200" cy="288" rx="114" ry="14" fill="var(--leaf2)" opacity=".39"/>
+
+ <g fill="var(--leaf)">
+  <path d="M0 208Q53 212 65 290Q97 272 151 301L103 372H0M400 223Q357 236 351 299Q312 282 261 326V372H400"/>
+  <use href="#petal" transform="translate(279 369) rotate(49) scale(1.7)"/>
+ </g>
+ <g fill="var(--leaf2)">
+  <path d="M0 291Q76 288 125 345L209 362Q236 335 308 328Q355 269 410 293V381H0Z"/>
+  <use href="#petal" transform="translate(86 356) rotate(-12) scale(1.12)"/>
+  <use href="#petal" transform="translate(21 342) rotate(31) scale(.86)"/>
+  <use href="#petal" transform="translate(360 365) rotate(-12) scale(.9)"/>
+ </g>
+ <g color="var(--stalk)">
+  <use href="#fern" transform="translate(4 345) rotate(13) scale(.66)"/>
+  <use href="#fern" transform="translate(380 357) rotate(-13) scale(.56)"/>
+ </g>
+ <use href="#flower" transform="translate(298 312) scale(.74)"/>
+ <use href="#flower" transform="translate(66 294) scale(.61)"/>
+ <use href="#flower" transform="translate(326 326) scale(.45)"/>
+ <g class="fireflies">
+  <use href="#spark" x="180" y="92"/><use href="#spark" x="71" y="159"/><use href="#spark" x="319" y="215"/><use href="#spark" x="201" y="54"/><use href="#spark" x="141" y="301"/>
+ </g>
+</g>
+</svg>

@@ -6,7 +6,28 @@
 
 **A Codex skill for turning a product brief into a visual identity, light and dark interfaces, and interactive prototypes.**
 
-[安装](#安装) · [案例一 · 森页](#森页) · [案例二 · 刻页](#刻页) · [离线画廊](#离线画廊) · [Skill 源码](skills/brand-ui/SKILL.md)
+[安装](#安装) · [八阶段流程](#八阶段流程) · [案例一 · 森页](#森页) · [案例二 · 刻页](#刻页) · [离线画廊](#离线画廊) · [Skill 源码](skills/brand-ui/SKILL.md)
+
+[下载全套案例与 Skill](https://github.com/far310/brand-ui/archive/refs/heads/main.zip) · [森页动效](examples/leafnote/motion.gif) · [刻页动效](examples/foldtime/motion.gif)
+
+解压后打开 **`examples/index.html`**。切换森页和刻页，点角色、组合标或任一图标可下载对应 SVG。两个示例共含 24 款图标，每款都有浅色、深色的默认与选中态，共 96 个独立文件。
+
+## 八阶段流程
+
+**IP → 配色 → 图标体系 → 动效** 贯穿整套设计。以一次“收藏”为例，角色的叶帽决定叶形，叶形进入图标，配色区分状态，飞入周历的动画解释收藏结果。
+
+| 阶段 | 设计输出 | 验收时看什么 |
+| --- | --- | --- |
+| 01 项目定位 | 受众、使用场景、可比较的方向小样 | 先选用户最常做的一件事 |
+| 02 IP 形象 | 角色母版、正侧背、头像、动作表情 | 换视角、换表情后仍容易识别 |
+| 03 Logo | 独立符号、横版、单色、反白、角色组合 | 小尺寸和深底是否清晰 |
+| 04 配色与字体 | 日夜语义色、字体、字号与回退 | 色卡与界面读取相同变量 |
+| 05 图标体系 | 功能图标、角色图标、导航、名称索引 | 切换状态时图形位置稳定 |
+| 06 UI/UX | 首屏、关键操作、结果与恢复 | 用户可以独立完成任务 |
+| 07 动效 | 独立角色 SVG、动效预览和可操作原型 | 状态、反馈和数据在同一次操作中一致 |
+| 08 交付 | 品牌样册、独立素材、源文件、离线画廊 | 解压后可离线操作和检查 |
+
+按项目取舍。已有品牌可直接按现有规范延展。用户需要逐阶段确认时，在每个指定节点给出可比较的设计稿。
 
 ## 安装
 
@@ -46,13 +67,25 @@ $brand-ui 为自然观察日志「森页」设计一屏移动端原型。
 更新本周观察天数，允许撤销。主按钮不能被角色遮挡。
 ```
 
+![森页品牌样册，含小苔的动作、日夜色板和 12 款图标](examples/leafnote/board.png)
+
+小苔的叶帽、浅色旋纹和触角是造型基准。观察和图鉴图标延续叶片弧线，图标采用 24 单位网格与圆头描边。收录时，小苔庆祝，一片叶子飞到周历的第五天。
+
+[三视图和六种表情](examples/leafnote/ip) · [组合标](examples/leafnote/brand) · [配色 JSON](examples/leafnote/tokens.json) · [图标目录](examples/leafnote/icons) · [循环 SVG](examples/leafnote/ip/motion.svg) · [高清 MP4](examples/leafnote/motion.mp4)
+
+<p align="center"><img src="examples/leafnote/motion.gif" width="540" alt="日夜同步演示收藏、切换图鉴和撤销"></p>
+
+<details><summary>查看独立界面截图</summary>
+
 | 白天 | 夜晚 | 收藏后 |
 | :---: | :---: | :---: |
 | ![白天的观察卡](examples/leafnote/day.png) | ![夜晚的观察卡](examples/leafnote/night.png) | ![已收录并点亮第五天](examples/leafnote/saved.png) |
 
-打开 `examples/leafnote/index.html`，切换夜晚，点击「收进我的图鉴」。观察次数从 4 天更新到 5 天，撤销后恢复。启用减少动态效果时，角色保持静止，收藏反馈仍可见。
+</details>
 
-[交互源码](examples/leafnote/index.html) · [标志](examples/leafnote/mark.svg) · [角色与场景 SVG](examples/leafnote/forest.svg) · [双主题变量](examples/leafnote/theme.css)
+打开 `examples/leafnote/index.html`，切换夜晚，点击「收进我的图鉴」。观察天数从 4 天更新到 5 天，撤销后恢复。启用减少动态效果时，角色保持静止，收藏反馈仍可见。
+
+[交互源码](examples/leafnote/index.html) · [标志](examples/leafnote/mark.svg) · [角色与场景 SVG](examples/leafnote/forest.svg) · [双主题变量](examples/leafnote/tokens.css)
 
 ## 刻页
 
@@ -64,13 +97,25 @@ $brand-ui 为「刻页」做一套桌面工时界面。用同一组记录比较�
 支持筛选设计与沟通两类记录。
 ```
 
+![刻页品牌样册，含折折的动作、日夜色板和 12 款图标](examples/foldtime/board.png)
+
+沙漏助手折折沿用标志的收腰轮廓。方头描边与斜切折角延伸到开始、保存和统计图标。处于暂停状态时，折折合眼休息。计时开始后，折折翻身，表盘刻度转动。保存时，角色、周五柱高和新增记录同步反馈。
+
+[三视图和六种表情](examples/foldtime/ip) · [组合标](examples/foldtime/brand) · [配色 JSON](examples/foldtime/tokens.json) · [图标目录](examples/foldtime/icons) · [循环 SVG](examples/foldtime/ip/motion.svg) · [高清 MP4](examples/foldtime/motion.mp4)
+
+![日夜同步演示计时、暂停与保存](examples/foldtime/motion.gif)
+
+<details><summary>查看独立界面截图</summary>
+
 | 浅色 | 深色 |
 | :---: | :---: |
 | ![浅色工时界面](examples/foldtime/day.png) | ![深色工时界面](examples/foldtime/night.png) |
 
+</details>
+
 打开 `examples/foldtime/index.html`，直接保存预置的 42 分 16 秒，周合计从 18 小时 30 分变成 19 小时 12 分。列表保留秒数，计时器归零后不能重复提交。
 
-[交互源码](examples/foldtime/index.html) · [标志](examples/foldtime/mark.svg) · [双主题变量](examples/foldtime/theme.css) · [保存后的界面](examples/foldtime/saved.png)
+[交互源码](examples/foldtime/index.html) · [标志](examples/foldtime/mark.svg) · [双主题变量](examples/foldtime/tokens.css) · [保存后的界面](examples/foldtime/saved.png)
 
 ## 离线画廊
 
@@ -84,8 +129,20 @@ python3 skills/brand-ui/scripts/build_review.py examples/review.json --replace
 
 `--replace` 会更新同一目录里的 `review.html`。首次生成时可省略这个选项。脚本会检查路径、格式和文件是否存在。
 
+## 修改视觉素材
+
+直接使用案例时无需安装依赖。若要改动素材，编辑 [角色绘制](examples/src/characters.mjs)、[图标路径](examples/src/icons.mjs) 或各项目的 `tokens.json`，再在仓库根目录执行以下命令。
+
+```sh
+node examples/src/build.mjs
+python3 skills/brand-ui/scripts/check_icons.py examples/leafnote/icons
+python3 skills/brand-ui/scripts/check_icons.py examples/foldtime/icons
+```
+
+生成器会更新独立 SVG、图标索引、CSS 变量和样册数据。截图、GIF 和 MP4 是本次交付的录制文件，修改页面后需重新导出。组合标包含可编辑的文字，实际字体取决于系统。图标检查工具会查出缺少的状态文件和不一致的画布，视觉效果仍需在实际页面里复核。
+
 ## 进一步阅读
 
-[品牌与角色](skills/brand-ui/references/identity.md) · [界面与双主题](skills/brand-ui/references/interface.md) · [动效与交付](skills/brand-ui/references/delivery.md) · [画廊清单](skills/brand-ui/references/gallery.md)
+[品牌与角色](skills/brand-ui/references/identity.md) · [界面与双主题](skills/brand-ui/references/interface.md) · [图标与状态](skills/brand-ui/references/icons.md) · [动效与交付](skills/brand-ui/references/delivery.md) · [画廊清单](skills/brand-ui/references/gallery.md)
 
 [MIT License](LICENSE)

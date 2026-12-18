@@ -1,8 +1,56 @@
 {
   "title": "Brand UI · 案例画廊",
-  "description": "两种产品，两套视觉语言。先比较同一状态的日夜画面，再进入本地原型操作。",
+  "description": "先看角色与图标的设计依据，再试两套日夜原型。样册可以下载单件素材。",
   "lang": "zh-CN",
   "sections": [
+    {
+      "title": "设计样册",
+      "items": [
+        {
+          "label": "浏览角色、配色、图标和动效，下载单件 SVG",
+          "file": "index.html"
+        }
+      ]
+    },
+    {
+      "title": "两套品牌规范",
+      "items": [
+        {
+          "file": "leafnote/board.png",
+          "label": "森页 · 小苔"
+        },
+        {
+          "file": "foldtime/board.png",
+          "label": "刻页 · 折折"
+        }
+      ]
+    },
+    {
+      "title": "日夜动效",
+      "items": [
+        {
+          "file": "leafnote/motion.mp4",
+          "label": "森页 · 收录、切换和撤销"
+        },
+        {
+          "file": "foldtime/motion.mp4",
+          "label": "刻页 · 启动、暂停和保存"
+        }
+      ]
+    },
+    {
+      "title": "独立角色动画",
+      "items": [
+        {
+          "file": "leafnote/ip/motion.svg",
+          "label": "小苔 · 触角和眨眼"
+        },
+        {
+          "file": "foldtime/ip/motion.svg",
+          "label": "折折 · 挥手和眨眼"
+        }
+      ]
+    },
     {
       "title": "森页 · 自然观察日志",
       "items": [

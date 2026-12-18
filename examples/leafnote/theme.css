@@ -1,16 +1,14 @@
+@import url("tokens.css");
 *{box-sizing:border-box}
-body{--canvas:#f9f8ec;--ground:#e3e9d2;--text:#173c30;--sub:#506458;--action:#19533a;--on:#fffce9;--accent:#d3ed94;--line:#d7ddc7;--chip:#e9edda;margin:0;color:var(--text);background:var(--ground);font:16px/1.5 system-ui,sans-serif}
-body.dark{--canvas:#112d2a;--ground:#091f20;--text:#f6f7dd;--sub:#bbd0bb;--action:#d1ef8b;--on:#163924;--accent:#dded99;--line:#37524b;--chip:#21453b}
-main{margin:auto;width:min(100%,440px);min-height:100vh;background:var(--canvas)}
+body{margin:0;color:var(--ink);background:var(--ground);font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;width:min(100%,440px);min-height:100vh;background:var(--paper)}
 header,aside,.week,.eyebrow,button{display:flex;align-items:center}
 header{height:75px;padding:0 6%;gap:9px}
 header b{font:900 23px 'Songti SC',serif;letter-spacing:1px}
 header small{font-size:11px;letter-spacing:1.6px;font-weight:700;margin-top:4px}
 button{font:inherit;font-weight:680;justify-content:center;gap:6px;cursor:pointer;border:0;border-radius:99px}
-button:focus-visible{outline:3px solid #ef7c28;outline-offset:3px}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 #mode{margin-left:auto;background:var(--chip);font-size:13px;height:36px;color:inherit;padding:0 15px}
-#mode:before{content:"";border-radius:100%;height:14px;width:14px;box-shadow:inset 5px -2px var(--text);transform:rotate(-22deg)}
-.dark #mode:before{background:var(--text)}
 .scene{position:relative;margin:0 4%;overflow:hidden;border-radius:25px}
 .scene img{display:block;width:100%}
 .scene span{position:absolute;bottom:15px;left:20px;font-size:12px;font-weight:650;color:#fcffdb;letter-spacing:1px}
@@ -23,7 +21,7 @@ h1{font-weight:900;font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:c
 p{margin:0 0 20px;line-height:1.75;color:var(--sub);font-size:15px}
 #save{width:100%;height:54px;background:var(--action);color:var(--on);letter-spacing:.5px}
 #save strong{font-size:21px;font-weight:500}
-#save[aria-pressed="true"]{background:var(--chip);color:var(--text)}
+#save[aria-pressed="true"]{background:var(--chip);color:var(--ink)}
 aside{flex-wrap:wrap;border-top:1px solid var(--line);padding:17px 0 30px}
 h2{font-size:15px;margin:0}
 .week{width:100%;margin-top:13px;justify-content:space-between}
@@ -35,3 +33,31 @@ h2{font-size:15px;margin:0}
   .week .filled:nth-child(5){animation:grow .46s}
   @keyframes grow{50%{transform:translateY(-6px) rotate(12deg)}}
 }
+#actor{position:absolute;left:11%;top:12.3656%;width:72%;transform-origin:52% 83%;pointer-events:none}
+#mode img{width:18px;height:18px}
+#save img{margin-right:2px}
+nav{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 4% calc(9px + env(safe-area-inset-bottom))}
+nav button{flex:1;flex-direction:column;gap:3px;font-size:12px;padding:2px 0;color:var(--sub);background:none;border-radius:10px}
+nav img{box-sizing:content-box;padding:3px 14px;border-radius:20px}
+nav [aria-pressed=true]{color:var(--selected);font-weight:850}
+nav [aria-pressed=true] img{background:var(--chip)}
+article{padding:21px 0 18px}
+aside{padding:14px 0 18px}
+.seed{position:fixed;width:26px;height:26px;border-radius:60% 7% 60% 60%;border:2px solid #1f6543;background:#ceee76;box-shadow:0 2px 0 #fff8;pointer-events:none;z-index:2}
+@media(prefers-reduced-motion:no-preference){
+  #actor{animation:look 3.6s ease-in-out infinite}
+  .celebrate #actor{animation:cheer .76s both}
+  .seed{animation:fly .74s both}
+  .week .filled:nth-child(5){animation-delay:.59s}
+  @keyframes fly{
+    0%{transform:translate(-50%,-50%) scale(.1)}
+    34%{transform:translate(53px,-64px) rotate(45deg)}
+    92%,100%{transform:translate(calc(var(--dx) - 50%),calc(var(--dy) - 50%)) rotate(180deg)}
+    100%{opacity:0}
+  }
+  @keyframes look{50%{transform:rotate(-2deg) translateY(-3px)}}
+  @keyframes cheer{15%{transform:translateY(5px) rotate(3deg)}45%{transform:translateY(-13px) rotate(-5deg)}78%{transform:translateY(2px)}}
+  nav [aria-pressed=true] img{animation:rise .28s}
+  @keyframes rise{45%{transform:translateY(-3px)}}
+}
+@media(max-width:365px){.scene{max-height:266px}.scene #forest{margin-top:-6%}#actor{top:6%}}
